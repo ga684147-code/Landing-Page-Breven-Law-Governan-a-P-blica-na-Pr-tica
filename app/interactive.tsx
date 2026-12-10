@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Layers3, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { modules } from "./content";
+import { ModuleCarousel, moduleIcons } from "./module-carousel";
 
 const links = [
   { href: "#desafio", label: "O desafio" },
@@ -151,32 +152,36 @@ export function ModuleTrail() {
   }
 
   return (
-    <div ref={panel} className="module-run">
-      <div className="module-pinned">
-        <ol className="module-list">
-          {modules.map((module, index) => (
-            <li key={module.title}>
-              <button type="button" aria-pressed={active === index} aria-controls="module-visual" onClick={() => select(index)}>
-                <span className="module-number">{String(index + 1).padStart(2, "0")}</span>
-                <span>{module.title}</span><ArrowRight size={17} aria-hidden />
-              </button>
-              <h3 className="module-mobile-title"><span className="module-number">{String(index + 1).padStart(2, "0")}</span>{module.title}</h3>
-              <p className="module-description">{module.description}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="module-visual" id="module-visual">
-          {modules.map((module, index) => (
-            <div className="module-sheet" key={module.title} data-current={active === index} aria-hidden={active !== index}>
-              <div className="module-sheet-top"><Layers3 size={20} aria-hidden /><span>Módulo {index + 1} / {modules.length}</span></div>
-              <span className="sheet-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{module.title}</h3>
-              <p>{module.description}</p>
-              <ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
-            </div>
-          ))}
+    <>
+      <div ref={panel} className="module-run">
+        <div className="module-pinned">
+          <ol className="module-list">
+            {modules.map((module, index) => (
+              <li key={module.title}>
+                <button type="button" aria-pressed={active === index} aria-controls="module-visual" onClick={() => select(index)}>
+                  <span className="module-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span>{module.title}</span><ArrowRight size={17} aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="module-visual" id="module-visual">
+            {modules.map((module, index) => {
+              const Icon = moduleIcons[index];
+              return (
+                <div className="module-sheet" key={module.title} data-current={active === index} aria-hidden={active !== index}>
+                  <div className="module-sheet-top"><Icon size={20} aria-hidden /><span>Módulo {index + 1} / {modules.length}</span></div>
+                  <span className="sheet-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{module.title}</h3>
+                  <p>{module.description}</p>
+                  <ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </div>
+      <ModuleCarousel />
+    </>
   );
 }

@@ -312,3 +312,35 @@ h1 em { display: block; color: var(--yellow); margin-top: 6px; }
   .module-mobile-title { display: flex; gap: 10px; align-items: baseline; color: var(--white); font-size: 17px; }
   .module-mobile-title .module-number { color: var(--yellow); }
 }
+
+@media (min-width: 1024px) {
+  main .eyebrow {
+    font-size: 1.25rem;
+    letter-spacing: .09em;
+  }
+
+  .hero-description,
+  .hero-format,
+  .intro,
+  .section-grid > p,
+  .section-bottom p,
+  .challenge-card p,
+  .module-sheet p,
+  .module-sheet-top,
+  .module-sheet li,
+  .practice-description,
+  .practice-card p,
+  .practice-outcome,
+  .offer-copy > p:not(.eyebrow),
+  .offer-card li,
+  .checkout-pending p,
+  .certificate,
+  .footer-row p {
+    font-size: 1.25rem;
+  }
+
+  .practice-description,
+  .practice-outcome {
+    line-height: 1.45;
+  }
+}

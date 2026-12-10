@@ -1,4 +1,4 @@
-import { ArrowUp, BookOpen, Check } from "lucide-react";
+import { ArrowUp, Check } from "lucide-react";
 import { challenges, offer } from "./content";
 import { Header, Hero, ModuleTrail, PurchaseLink, Reveal } from "./interactive";
 import { PlanCard } from "./plan-card";
@@ -24,11 +24,6 @@ export default function Page() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <div className="container intro">
-          <div className="intro-mark" aria-hidden><BookOpen size={23} /></div>
-          <div><p><strong>Pare de apenas conhecer os requisitos. Aprenda a colocar a governança em prática.</strong></p><p>Aprenda a estruturar o diagnóstico, identificar e priorizar riscos, organizar mecanismos de governança e construir um plano de implantação de 90 dias.</p></div>
-        </div>
-
         <section id="desafio" className="section challenge" aria-labelledby="challenge-title">
           <div className="container">
             <Reveal className="challenge-intro">

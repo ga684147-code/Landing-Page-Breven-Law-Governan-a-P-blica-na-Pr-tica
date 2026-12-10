@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Layers3, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Layers3, Menu, X } from "lucide-react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { modules } from "./content";
 
@@ -89,18 +89,39 @@ export function Hero() {
   return (
     <section id="inicio" className="hero-stage" aria-labelledby="hero-title">
       <div className="hero">
-        <div className="hero-light" aria-hidden />
-        <div className="hero-line" aria-hidden />
+        <div className="hero-art" aria-hidden>
+          <div className="hero-underlay" />
+          <div className="hero-accent hero-accent-yellow" />
+          <div className="hero-photo" />
+          <div className="hero-shade" />
+          <div className="hero-pattern" />
+          <div className="hero-accent hero-accent-violet" />
+        </div>
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow"><span /> Governança pública na prática</p>
             <h1 id="hero-title">Sua instituição precisa avançar na governança. <em>Você precisa saber por onde começar.</em></h1>
             <p className="hero-description">Conheça um método prático para implementar os requisitos da <strong>ABNT NBR 17265:2026</strong>, transformando conceitos de governança, gestão de riscos, liderança, integridade e controle em ações concretas, documentos e evidências.</p>
-            <div className="hero-actions"><PurchaseLink /><a className="text-link" href="#modulos">Ver os módulos <ArrowDown size={16} aria-hidden /></a></div>
+            <div className="hero-actions">
+              <PurchaseLink icon={<>
+                <img src="/desafio/seta.svg" width="9" height="9" alt="" />
+                <img src="/desafio/seta-ponta.svg" width="9" height="9" alt="" />
+              </>} />
+              <a className="text-link" href="#modulos">Ver os módulos <img src="/abertura/seta-modulos.svg" width="16" height="16" alt="" /></a>
+            </div>
             <p className="hero-format">Curso online <i /> Aulas curtas <i /> Aplicação prática <i /> Acesso autoinstrucional</p>
           </div>
+          <aside className="hero-note" aria-label="Aplicação prática do curso">
+            <div className="hero-note-icon"><img src="/abertura/livro.svg" width="32" height="32" alt="" /></div>
+            <p><strong>Pare de apenas conhecer os requisitos. Aprenda a colocar a governança em prática.</strong></p>
+            <p>Aprenda a estruturar o diagnóstico, identificar e priorizar riscos, organizar mecanismos de governança e construir um plano de implantação de 90 dias.</p>
+          </aside>
         </div>
-        <a className="scroll-cue" href="#desafio"><span>Role para explorar</span><ArrowDown size={15} aria-hidden /></a>
+        <div className="hero-edge" aria-hidden />
+        <a className="scroll-cue" href="#desafio">
+          <span>Role para explorar</span>
+          <span className="scroll-cue-icon"><img src="/abertura/seta-rolagem.svg" width="101" height="53" alt="" /></span>
+        </a>
       </div>
     </section>
   );

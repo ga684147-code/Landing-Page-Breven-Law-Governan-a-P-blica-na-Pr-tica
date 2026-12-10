@@ -1,9 +1,10 @@
-import { ArrowUp, BookOpen, Check, ClipboardList, FileCheck2, GitBranch, Map, ScanSearch, ShieldAlert } from "lucide-react";
-import { challenges, deliverables, offer } from "./content";
-import { Header, Hero, ModuleTrail, PracticeGraphic, PurchaseLink, Reveal } from "./interactive";
+import { ArrowUp, BookOpen, Check, FileCheck2, Map, ScanSearch, ShieldAlert } from "lucide-react";
+import { challenges, offer } from "./content";
+import { Header, Hero, ModuleTrail, PurchaseLink, Reveal } from "./interactive";
+
+import { Practice } from "./practice";
 
 const challengeIcons = [ScanSearch, ShieldAlert, FileCheck2, Map];
-const deliverableIcons = [ClipboardList, ShieldAlert, FileCheck2, GitBranch, Map];
 
 function checkoutUrl() {
   try {
@@ -62,30 +63,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="pratica" className="section practice" aria-labelledby="practice-title">
-          <div className="container">
-            <Reveal className="section-grid">
-              <div><p className="eyebrow"><span /> Prática e entregáveis</p><h2 id="practice-title">Você não fica apenas na teoria. <em>Acompanha a implementação na prática.</em></h2></div>
-              <p>Cada etapa combina a compreensão do requisito com demonstrações de como operacionalizá-lo na plataforma BrevenLaw. Ao longo da trilha prática, você desenvolverá atividades para construir entregáveis que podem orientar a implementação na sua organização.</p>
-            </Reveal>
-            <div className="practice-grid">
-              <PracticeGraphic />
-              <ol className="deliverables">
-              {deliverables.map((item, index) => {
-                const Icon = deliverableIcons[index];
-                return <li key={item.title}><Reveal delay={index * 0.06}>
-                  <div className="icon-tile"><Icon size={20} strokeWidth={1.65} aria-hidden /></div>
-                  <div><h3>{item.title}</h3><p>{item.description}</p></div>
-                </Reveal></li>;
-              })}
-              </ol>
-            </div>
-            <Reveal className="section-bottom">
-              <p>O objetivo é que você termine o curso com mais do que conhecimento: tenha aprendido a estruturar os instrumentos necessários para avançar na governança pública.</p>
-              <PurchaseLink secondary />
-            </Reveal>
-          </div>
-        </section>
+        <Practice />
 
         <section id="inscricao" className="section offer" aria-labelledby="offer-title">
           <div className="container offer-grid">

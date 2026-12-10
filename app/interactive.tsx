@@ -12,8 +12,8 @@ const links = [
   { href: "#inscricao", label: "Inscrição" },
 ];
 
-export function PurchaseLink({ href = "#inscricao", secondary = false }: { href?: string; secondary?: boolean }) {
-  return <a className={secondary ? "button button-outline" : "button"} href={href}>Adquirir o curso <ArrowUpRight size={17} aria-hidden /></a>;
+export function PurchaseLink({ href = "#inscricao", secondary = false, icon }: { href?: string; secondary?: boolean; icon?: ReactNode }) {
+  return <a className={secondary ? "button button-outline" : "button"} href={href}>Adquirir o curso {icon ?? <ArrowUpRight size={17} aria-hidden />}</a>;
 }
 
 export function Header() {
@@ -125,23 +125,6 @@ export function Hero() {
         <a className="scroll-cue" href="#desafio"><span>Role para explorar</span><ArrowDown size={15} aria-hidden /></a>
       </div>
     </section>
-  );
-}
-
-export function PracticeGraphic() {
-  const visual = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: visual, offset: ["start end", "center center"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 105, damping: 27 });
-  const spread = useTransform(progress, [0, 0.92], ["0px", "50px"]);
-
-  return (
-    <div className="practice-visual" ref={visual} aria-hidden>
-      <motion.div className="practice-graphic" style={{ "--spread": spread } as React.ComponentProps<typeof motion.div>["style"]}>
-        {[0, 1, 2].map(index => <div className="practice-layer" key={index}><span /><i /><i /><i /></div>)}
-        <div className="practice-core"><Layers3 size={34} /></div>
-      </motion.div>
-      <span className="practice-caption">Da norma ao plano de implantação</span>
-    </div>
   );
 }
 

@@ -345,17 +345,28 @@ h1 em { display: block; color: var(--yellow); }
   .module-run { display: none; }
   .module-mobile-run { display: block; width: min(100%, 420px); margin: 29px auto 0; }
   .module-mobile-run[data-pinned="true"] { height: var(--module-run-height); }
-  .module-mobile-run[data-pinned="true"] .module-mobile-pin { position: sticky; top: 76px; }
-  .module-mobile-track {
-    display: flex;
-    gap: 12px;
+  .module-mobile-run[data-pinned="true"] .module-mobile-pin {
+    position: sticky;
+    top: 76px;
+    top: clamp(0px, calc(100svh - var(--module-panel-height) - 12px), 76px);
+  }
+  .module-mobile-viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     overscroll-behavior-inline: contain;
   }
-  .module-mobile-track::-webkit-scrollbar { display: none; }
-  .module-mobile-run[data-pinned="true"] .module-mobile-track { overflow-x: hidden; scroll-snap-type: none; }
+  .module-mobile-viewport::-webkit-scrollbar { display: none; }
+  .module-mobile-track { display: flex; gap: 12px; }
+  .module-mobile-run[data-pinned="true"] .module-mobile-viewport {
+    overflow: hidden;
+    overflow: clip;
+    scroll-snap-type: none;
+    touch-action: pan-y;
+  }
+  .module-mobile-run[data-pinned="true"] .module-mobile-track {
+    transform: translate3d(var(--module-offset, 0px), 0, 0);
+  }
   .module-mobile-card {
     flex: 0 0 100%;
     min-width: 0;

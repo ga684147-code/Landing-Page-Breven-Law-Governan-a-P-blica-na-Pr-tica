@@ -42,6 +42,8 @@ h1 em, h2 em { font-style: normal; }
 .header-cta, .menu-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 41px; background: #ffffff0b; border: 1px solid #e5edf52d; border-radius: 9px; color: var(--white); }
 .header-cta { font-size: 13px; font-weight: 700; padding-inline: 13px; }
 .header-cta:hover, .menu-toggle:hover { background: #ffffff1c; }
+.header[data-compact="false"] :is(.header-cta, .menu-toggle) { background: #071522e8; }
+.header[data-compact="false"] :is(.header-cta, .menu-toggle):hover { background: #14293b; }
 .menu-toggle { width: 43px; cursor: pointer; }
 .menu { position: absolute; inset: calc(100% + 8px) 0 auto auto; width: min(310px, 100%); padding: 8px; border-radius: 14px; background: #0a1c2b; border: 1px solid #60788f70; box-shadow: 0 12px 40px #0006; animation: menu-in .28s var(--ease) both; }
 .menu a { display: flex; justify-content: space-between; align-items: center; padding: 13px; border-radius: 8px; font-size: 15px; }

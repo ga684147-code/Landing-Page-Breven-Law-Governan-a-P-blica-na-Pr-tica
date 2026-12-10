@@ -162,8 +162,41 @@ h1 em { display: block; color: var(--yellow); margin-top: 6px; }
   .module-pinned { position: sticky; top: max(88px, calc(50svh - 210px)); }
 }
 
+/* Standard-width system faces for the Figma typography in this section. */
+@font-face {
+  font-family: "Helvetica Neue Local";
+  src: local("Helvetica Neue"), local("Helvetica Neue Regular"), local("HelveticaNeue");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Helvetica Neue Local";
+  src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Helvetica Neue Local";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Helvetica Neue Local";
+  src: local("Helvetica Neue Heavy"), local("HelveticaNeue-Heavy");
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Helvetica Neue Local";
+  src: local("Helvetica Neue Black"), local("HelveticaNeue-Black");
+  font-weight: 900;
+}
+
 /* Practice and deliverables */
-.practice { overflow: clip; background: #fdfdfd; padding-block: 76px clamp(105px, 16.3vw, 313px); }
+.practice {
+  font-family: "Helvetica Neue Local", Arial, "Liberation Sans", sans-serif;
+  font-stretch: normal;
+  overflow: clip;
+  background: #fdfdfd;
+  padding-block: 76px clamp(105px, 16.3vw, 313px);
+}
 .practice-intro { text-align: center; }
 .practice-intro .eyebrow { justify-content: center; }
 .practice h2 { max-width: 925px; margin: 18px auto 0; font-size: clamp(35px, 4.3vw, 50px); line-height: 1.04; letter-spacing: -.06em; }

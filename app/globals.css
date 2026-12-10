@@ -196,7 +196,7 @@ h1 em { display: block; color: var(--yellow); }
 .practice {
   overflow: clip;
   background: #fdfdfd;
-  padding-block: 76px clamp(105px, 16.3vw, 313px);
+  padding-block: 76px clamp(40px, 4vw, 64px);
 }
 .practice-intro { text-align: center; }
 .practice-intro .eyebrow { justify-content: center; }
@@ -216,7 +216,7 @@ h1 em { display: block; color: var(--yellow); }
 .practice-cta .button { position: relative; width: min(331px, 100%); padding-inline: 49px; text-align: center; text-transform: uppercase; font-weight: 800; }
 .practice-cta .button img { position: absolute; right: 26px; }
 @media (max-width: 760px) {
-  .practice { padding-block: 64px 82px; }
+  .practice { padding-block: 64px 32px; }
   .practice-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 8px; margin-top: 28px; }
   .practice-card { padding: 19px 16px; }
   .practice-outcome { padding: 20px 17px; }

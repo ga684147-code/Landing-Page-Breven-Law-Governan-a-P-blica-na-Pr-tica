@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, ClipboardList, FileCheck2, Layers3, Menu, X } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Layers3, Menu, X } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { modules } from "./content";
 
 const links = [
@@ -86,14 +86,8 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
 }
 
 export function Hero() {
-  const section = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 95, damping: 28, restDelta: 0.001 });
-  const tilt = useTransform(progress, [0, 0.48], [13, 0]);
-  const lift = useTransform(progress, [0, 0.48], [14, -45]);
-
   return (
-    <section id="inicio" ref={section} className="hero-stage" aria-labelledby="hero-title">
+    <section id="inicio" className="hero-stage" aria-labelledby="hero-title">
       <div className="hero">
         <div className="hero-light" aria-hidden />
         <div className="hero-line" aria-hidden />
@@ -104,22 +98,6 @@ export function Hero() {
             <p className="hero-description">Conheça um método prático para implementar os requisitos da <strong>ABNT NBR 17265:2026</strong>, transformando conceitos de governança, gestão de riscos, liderança, integridade e controle em ações concretas, documentos e evidências.</p>
             <div className="hero-actions"><PurchaseLink /><a className="text-link" href="#modulos">Ver os módulos <ArrowDown size={16} aria-hidden /></a></div>
             <p className="hero-format">Curso online <i /> Aulas curtas <i /> Aplicação prática <i /> Acesso autoinstrucional</p>
-          </div>
-          <div className="hero-visual" aria-hidden>
-            <div className="orbit orbit-outer" /><div className="orbit orbit-inner" />
-            <motion.div className="folio" style={{ rotateX: tilt, y: lift }}>
-              <div className="folio-back folio-back-two" /><div className="folio-back folio-back-one" />
-              <div className="folio-front">
-                <div className="folio-top"><Layers3 size={19} /> Guia de implantação <span>ABNT NBR 17265:2026</span></div>
-                <div className="folio-title"><span>Governança pública</span><b>Plano de<br />90 dias<span>.</span></b></div>
-                <div className="folio-track">
-                  <div><ClipboardList size={17} /><span>Diagnosticar</span></div>
-                  <div><Layers3 size={17} /><span>Priorizar</span></div>
-                  <div><FileCheck2 size={17} /><span>Implementar</span></div>
-                </div>
-                <div className="folio-index"><i /><i /><i /><span>90 DIAS</span></div>
-              </div>
-            </motion.div>
           </div>
         </div>
         <a className="scroll-cue" href="#desafio"><span>Role para explorar</span><ArrowDown size={15} aria-hidden /></a>

@@ -1,10 +1,10 @@
-import { ArrowUp, BookOpen, Check, FileCheck2, Map, ScanSearch, ShieldAlert } from "lucide-react";
+import { ArrowUp, BookOpen, Check } from "lucide-react";
 import { challenges, offer } from "./content";
 import { Header, Hero, ModuleTrail, PurchaseLink, Reveal } from "./interactive";
-
+import { PlanCard } from "./plan-card";
 import { Practice } from "./practice";
 
-const challengeIcons = [ScanSearch, ShieldAlert, FileCheck2, Map];
+const challengeIcons = ["lacunas", "riscos", "evidencias", "implantacao"];
 
 function checkoutUrl() {
   try {
@@ -31,23 +31,30 @@ export default function Page() {
 
         <section id="desafio" className="section challenge" aria-labelledby="challenge-title">
           <div className="container">
-            <Reveal className="section-grid">
-              <div><p className="eyebrow"><span /> O desafio</p><h2 id="challenge-title">Conhecer a norma é apenas o primeiro passo. <em>O desafio é implementá-la.</em></h2></div>
-              <p>Você sabe que uma estrutura de governança precisa de planejamento, gestão de riscos, controles, integridade e monitoramento. Mas, na prática:</p>
+            <Reveal className="challenge-intro">
+              <p className="eyebrow"><span /> O desafio</p>
+              <h2 id="challenge-title">Conhecer a norma é apenas o primeiro passo. <em>O desafio é implementá-la.</em></h2>
+              <p className="challenge-description">Você sabe que uma estrutura de governança precisa de planejamento, gestão de riscos, controles, integridade e monitoramento. Mas, na prática:</p>
             </Reveal>
-            <div className="challenge-grid">
-              {challenges.map((item, index) => {
-                const Icon = challengeIcons[index];
-                return <Reveal className="challenge-card" key={item.title} delay={index * 0.08}>
-                  <div className="icon-tile"><Icon size={23} strokeWidth={1.65} aria-hidden /></div>
-                  <h3>{item.title}</h3>
-                  {item.questions.map(question => <p key={question}>{question}</p>)}
-                </Reveal>;
-              })}
+            <div className="challenge-layout">
+              <div className="challenge-grid">
+                {challenges.map((item, index) => (
+                  <Reveal className="challenge-card" key={item.title} delay={index * 0.08}>
+                    <div className="icon-tile"><img src={`/desafio/${challengeIcons[index]}.svg`} width="23" height="23" alt="" /></div>
+                    <h3>{item.title}</h3>
+                    {item.questions.map(question => <p key={question}>{question}</p>)}
+                  </Reveal>
+                ))}
+              </div>
+              <Reveal className="challenge-plan" delay={0.08}><PlanCard /></Reveal>
             </div>
-            <Reveal className="section-bottom">
-              <div><p>A dificuldade não está apenas em entender o que a norma apresenta. Está em transformar os requisitos em uma sequência de ações executáveis.</p><p>O curso foi desenvolvido para ajudar você a percorrer esse caminho, da compreensão dos requisitos à aplicação prática.</p></div>
-              <PurchaseLink secondary />
+            <Reveal className="challenge-bottom">
+              <p>A dificuldade não está apenas em entender o que a norma apresenta. Está em transformar os requisitos em uma sequência de ações executáveis.</p>
+              <p>O curso foi desenvolvido para ajudar você a percorrer esse caminho, da compreensão dos requisitos à aplicação prática.</p>
+              <PurchaseLink icon={<>
+                <img src="/desafio/seta.svg" width="9" height="9" alt="" />
+                <img src="/desafio/seta-ponta.svg" width="9" height="9" alt="" />
+              </>} />
             </Reveal>
           </div>
         </section>

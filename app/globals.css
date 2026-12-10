@@ -267,16 +267,70 @@ h1 em { display: block; color: var(--yellow); }
   .header-cta svg { width: 13px; }
   .menu-toggle { width: 38px; }
   .hero-stage { scroll-margin-top: -69px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 25px; padding-block: 101px 101px; }
-  .hero-underlay, .hero-photo { background-position: 57% center; }
-  .hero-shade { background-image: linear-gradient(115deg, #04080eea, #04080e94 60%, #04080ec9); background-size: cover; background-position: center; }
-  .hero-pattern { background-size: 45vw auto; }
-  .hero-accent-yellow { top: 60px; right: 0; width: 38%; }
-  .hero-note { margin-bottom: 0; max-width: min(100%, 360px); }
-  h1 { font-size: clamp(35px, 7vw, 50px); max-width: 650px; margin-top: 18px; }
-  .hero-description { margin-top: 17px; }
-  .hero-actions { margin-top: 23px; gap: 15px; }
-  .hero-format { margin-top: 16px; }
+  .hero-grid {
+    width: min(85.2%, 575px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: clamp(245px, 82.2vw, 505px) 112px;
+  }
+  .hero-art { background-color: #040a0e; }
+  .hero-underlay {
+    background: url("/abertura/mobile/base.webp") center top / 100% auto no-repeat;
+  }
+  .hero-photo {
+    background: url("/abertura/mobile/foto.webp") center 4.8vw / 100% auto no-repeat;
+  }
+  .hero-shade {
+    height: 121.4vw;
+    background-image: linear-gradient(to bottom, transparent 46%, #040a0e25 60%, #040a0e 100%), url("/abertura/mobile/sombra.svg");
+    background-position: center, center top;
+    background-size: cover, 100% auto;
+  }
+  .hero-pattern, .hero-accent, .hero-copy .eyebrow { display: none; }
+  .hero-copy { display: grid; }
+  .hero-copy h1 {
+    margin-top: 0;
+    font-size: clamp(28px, 7.73vw, 38.64px);
+    line-height: 1;
+    letter-spacing: -.047em;
+  }
+  .hero-description {
+    margin-top: 23px;
+    font-size: clamp(16px, 4vw, 20px);
+    line-height: 1.19;
+  }
+  .hero-actions { display: contents; }
+  .hero-actions .button { width: 100%; max-width: none; margin-top: 30px; }
+  .hero-actions .button img { display: none; }
+  .hero-actions .button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 21px;
+    width: 13px;
+    height: 13px;
+    transform: translateY(-50%);
+    background: url("/abertura/mobile/seta-compra.svg") center no-repeat;
+  }
+  .hero-format { grid-row: 4; margin-top: 24px; color: #aebfcd; }
+  .hero-actions .text-link { justify-self: center; margin-top: 25px; }
+  .hero-note {
+    width: 97%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 21px 22px 27px;
+    border-color: #e7de3b55;
+    background: #0007;
+    color: #a5b3bf;
+    font-size: 15px;
+    line-height: 1.34;
+  }
+  .hero-note strong { color: #b6c4cf; font-size: 18px; line-height: 1.22; }
+  .hero-note p + p { margin-top: 14px; }
+  .hero-edge { height: max(44px, 12.6vw); background-image: url("/abertura/mobile/recorte.svg"); background-size: max(100%, 350px) auto; }
+  .scroll-cue { left: 50.21%; bottom: clamp(5px, 2.35vw, 14px); gap: 18px; }
+  .scroll-cue-icon { background: url("/abertura/mobile/seta-rolagem.svg") center no-repeat; }
+  .scroll-cue-icon img { display: none; }
   .folio { width: min(94%, 506px); min-height: 0; }
   .folio-title { padding-block: 18px; }
   .section { padding-block: 65px; }

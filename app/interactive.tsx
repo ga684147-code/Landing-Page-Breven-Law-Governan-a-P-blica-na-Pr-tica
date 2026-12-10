@@ -128,7 +128,7 @@ export function Hero() {
   );
 }
 
-export function ModuleTrail() {
+export function ModuleTrail({ footer }: { footer: ReactNode }) {
   const panel = useRef<HTMLDivElement>(null);
   const preferred = useRef<MediaQueryList | null>(null);
   const [active, setActive] = useState(0);
@@ -181,7 +181,8 @@ export function ModuleTrail() {
           </div>
         </div>
       </div>
-      <ModuleCarousel />
+      <div className="module-desktop-footer">{footer}</div>
+      <ModuleCarousel footer={footer} />
     </>
   );
 }

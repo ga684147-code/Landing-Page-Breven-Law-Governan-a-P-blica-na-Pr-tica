@@ -60,8 +60,12 @@ export default function Page() {
               <div><p className="eyebrow"><span /> Conteúdo do curso</p><h2 id="modules-title">Da avaliação inicial à implementação: <em>um caminho estruturado para a governança pública</em></h2></div>
               <p>Ao longo de 6 módulos, você aprenderá a trabalhar os principais elementos da ABNT NBR 17265:2026 e acompanhará demonstrações práticas de sua aplicação.</p>
             </Reveal>
-            <ModuleTrail />
-            <div className="section-bottom"><p>Conteúdo objetivo, dividido em videoaulas curtas, para você estudar e avançar módulo por módulo.</p><PurchaseLink /></div>
+            <ModuleTrail footer={
+              <div className="section-bottom">
+                <p>Conteúdo objetivo, dividido em videoaulas curtas, para você estudar e avançar módulo por módulo.</p>
+                <PurchaseLink />
+              </div>
+            } />
           </div>
         </section>
 

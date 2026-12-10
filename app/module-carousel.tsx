@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, CalendarDays, Eye, ScanSearch, ScrollText, ShieldAlert, UsersRound } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { modules } from "./content";
 
 export const moduleIcons = [ScrollText, ScanSearch, ShieldAlert, UsersRound, Eye, CalendarDays];
@@ -13,9 +13,10 @@ function getStickyTop(panel: HTMLElement) {
   return Number.isFinite(inset) ? inset : stickyTop;
 }
 
-export function ModuleCarousel() {
+export function ModuleCarousel({ footer }: { footer: ReactNode }) {
   const run = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
@@ -25,7 +26,8 @@ export function ModuleCarousel() {
     const panel = pin.current;
     const clip = viewport.current;
     const track = trackRef.current;
-    if (!section || !panel || !clip || !track) return;
+    const footerPanel = footerRef.current;
+    if (!section || !panel || !clip || !track || !footerPanel) return;
 
     const mobile = matchMedia("(max-width: 760px)");
     let travel = 0;
@@ -49,6 +51,7 @@ export function ModuleCarousel() {
       if (mobile.matches && travel > 0) {
         const panelHeight = panel.offsetHeight;
         section.style.setProperty("--module-panel-height", `${panelHeight}px`);
+        section.style.setProperty("--module-core-height", `${panelHeight - footerPanel.offsetHeight}px`);
         section.style.setProperty("--module-run-height", `${panelHeight + travel}px`);
         section.dataset.pinned = "true";
         top = getStickyTop(panel);
@@ -57,6 +60,7 @@ export function ModuleCarousel() {
         section.dataset.pinned = "false";
         section.style.removeProperty("--module-run-height");
         section.style.removeProperty("--module-panel-height");
+        section.style.removeProperty("--module-core-height");
         track.style.removeProperty("--module-offset");
       }
     };
@@ -126,6 +130,7 @@ export function ModuleCarousel() {
           <span aria-live="polite">Módulo {active + 1} de {modules.length}</span>
           <button type="button" aria-label="Próximo módulo" disabled={active === modules.length - 1} onClick={() => move(active + 1)}><ArrowRight size={19} aria-hidden /></button>
         </div>
+        <div className="module-mobile-footer" ref={footerRef}>{footer}</div>
       </div>
     </div>
   );

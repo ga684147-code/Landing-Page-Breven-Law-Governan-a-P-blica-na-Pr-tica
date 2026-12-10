@@ -342,13 +342,18 @@ h1 em { display: block; color: var(--yellow); }
   .challenge-card h3 { font-size: 17px; margin-top: 11px; }
   .challenge-card p { font-size: 14px; }
   .section-bottom { align-items: start; flex-direction: column; margin-top: 27px; }
-  .module-run { display: none; }
+  .module-run, .module-desktop-footer { display: none; }
+  .modules { padding-block-end: 28px; }
   .module-mobile-run { display: block; width: min(100%, 420px); margin: 29px auto 0; }
   .module-mobile-run[data-pinned="true"] { height: var(--module-run-height); }
   .module-mobile-run[data-pinned="true"] .module-mobile-pin {
     position: sticky;
     top: 76px;
-    top: clamp(0px, calc(100svh - var(--module-panel-height) - 12px), 76px);
+    top: clamp(
+      clamp(0px, calc(100svh - var(--module-core-height) - 12px), 76px),
+      calc(100svh - var(--module-panel-height) - 12px),
+      max(76px, calc((100svh - var(--module-panel-height) + 64px) / 2))
+    );
   }
   .module-mobile-viewport {
     overflow-x: auto;
@@ -389,6 +394,14 @@ h1 em { display: block; color: var(--yellow); }
   .module-mobile-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 9px; color: #d5e1eb; font-size: 14px; font-variant-numeric: tabular-nums; }
   .module-mobile-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #758ba67a; border-radius: 50%; background: #132639; color: var(--white); cursor: pointer; }
   .module-mobile-controls button:disabled { opacity: .4; cursor: default; }
+  .module-mobile-footer { display: flow-root; }
+  .module-mobile-footer .section-bottom {
+    margin-top: 13px;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .module-mobile-footer .section-bottom p { line-height: 1.4; }
   .footer-row { flex-wrap: wrap; }
   .footer-row p { order: 2; width: 100%; }
 }

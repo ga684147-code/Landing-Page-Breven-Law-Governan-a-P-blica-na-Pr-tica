@@ -6,15 +6,17 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { modules } from "./content";
 import { ModuleCarousel, moduleIcons } from "./module-carousel";
 
+const checkoutUrl = "https://pay.hotmart.com/C108859983W?checkoutMode=10&_gl=1*1agxwm7*_gcl_au*OTAzNTM2NzA4LjE3OTYwNDc4NzkuMTE2MDc3NDQ1OS4xNzk3MjAyODgwLjE3OTcyNTI4NDc.*FPAU*OTAzNTM2NzA4LjE3OTYwNDc4Nzk.*_ga*NjU0NDc5ODgzLjE3ODU3OTYyNDY.*_ga_GQH2V1F11Q*czE3OTc0NTQ2MzUkbzM4JGcxJHQxNzk3NDU0NjM2JGo1OSRsMSRoOTI3NDUxMzA3&bid=1797454649038";
+
 const links = [
   { href: "#desafio", label: "O desafio" },
   { href: "#modulos", label: "Módulos" },
   { href: "#pratica", label: "Na prática" },
-  { href: "#inscricao", label: "Inscrição" },
+  { href: checkoutUrl, label: "Inscrição" },
 ];
 
-export function PurchaseLink({ href = "#inscricao", secondary = false, icon }: { href?: string; secondary?: boolean; icon?: ReactNode }) {
-  return <a className={secondary ? "button button-outline" : "button"} href={href}>Adquirir o curso {icon ?? <ArrowUpRight size={17} aria-hidden />}</a>;
+export function PurchaseLink({ secondary = false, icon }: { secondary?: boolean; icon?: ReactNode }) {
+  return <a className={secondary ? "button button-outline" : "button"} href={checkoutUrl}>Adquirir o curso {icon ?? <ArrowUpRight size={17} aria-hidden />}</a>;
 }
 
 export function Header() {
@@ -60,7 +62,7 @@ export function Header() {
           {links.slice(0, 3).map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="header-cta" href="#inscricao" onClick={() => setOpen(false)}>Adquirir o curso <ArrowUpRight size={15} aria-hidden /></a>
+          <a className="header-cta" href={checkoutUrl} onClick={() => setOpen(false)}>Adquirir o curso <ArrowUpRight size={15} aria-hidden /></a>
           <button ref={menu} type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-principal" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>
             {open ? <X size={21} aria-hidden /> : <Menu size={21} aria-hidden />}
           </button>

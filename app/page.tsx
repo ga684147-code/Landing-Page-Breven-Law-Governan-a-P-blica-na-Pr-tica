@@ -6,18 +6,7 @@ import { Practice } from "./practice";
 
 const challengeIcons = ["lacunas", "riscos", "evidencias", "implantacao"];
 
-function checkoutUrl() {
-  try {
-    const url = new URL(process.env.COURSE_CHECKOUT_URL ?? "");
-    return url.protocol === "https:" ? url.href : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export default function Page() {
-  const checkout = checkoutUrl();
-
   return (
     <>
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -84,7 +73,7 @@ export default function Page() {
             <Reveal className="offer-card" delay={0.08}>
               <h3>O que você recebe</h3>
               <ul>{offer.map(item => <li key={item}><Check size={17} strokeWidth={2.2} aria-hidden /><span>{item}</span></li>)}</ul>
-              {checkout ? <PurchaseLink href={checkout} /> : <div className="checkout-pending"><button className="button" disabled type="button">Adquirir o curso</button><p>Link de inscrição ainda indisponível.</p></div>}
+              <PurchaseLink />
               <p className="certificate">Certificado de conclusão de curso de capacitação sobre a ABNT NBR 17265:2026. O curso não constitui certificação na norma nem atesta conformidade da organização participante.</p>
             </Reveal>
           </div>
